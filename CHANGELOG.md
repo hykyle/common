@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [1.0.4](https://github.com/kyle-hy/common/compare/v1.0.3...v1.0.4) (2025-06-04)
+
+
+### Bug Fixes
+
+* dependence ([1f94bc7](https://github.com/kyle-hy/common/commit/1f94bc7165d6c4fc6ecbe74522a18d66a19c4860))
+
 ### [1.0.3](https://github.com/kyle-hy/common/compare/v1.0.2...v1.0.3) (2025-06-04)
 
 
