@@ -6,22 +6,42 @@ import (
 	"path/filepath"
 
 	"github.com/gocarina/gocsv"
+	"github.com/kyle-hy/common/file"
 	"github.com/mitchellh/mapstructure"
 	"github.com/spf13/viper"
 )
 
 // 没有指定配置文件时，按顺序作为优先级，找到第一个存在的并使用
 var defaultConfDir = []string{
+	filepath.FromSlash("./"),
 	filepath.FromSlash("./conf/"),
 	filepath.FromSlash("../conf/"),
 }
 
-// FirstExistConfDir 检查并默认的配置目录
+var defaultConfExt = []string{".json", ".yaml", ".yml"}
+
+// FindInConfDir 在默认的配置目录检查文件
+func FindInConfDir(filename string) string {
+	for _, cfgDir := range defaultConfDir {
+		ok, err := file.IsDir(cfgDir)
+		if err == nil && ok {
+			cfgPath := filepath.Join(cfgDir, filename)
+			ok, err := file.IsDir(cfgPath)
+			if err == nil && !ok {
+				return cfgPath
+			}
+		}
+	}
+	return ""
+}
+
+// FirstExistConfDir 在配置目录下检查所以支持的配置格式
 func FirstExistConfDir(filename string) string {
-	for _, dcf := range defaultConfDir {
-		fi, err := os.Stat(dcf)
-		if err == nil && fi.IsDir() {
-			return filepath.Join(dcf, filename)
+	baseName := file.TrimSuffix(filename)
+	for _, ext := range defaultConfExt {
+		fp := FindInConfDir(baseName + ext)
+		if fp != "" {
+			return fp
 		}
 	}
 	return filename
