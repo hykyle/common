@@ -5,9 +5,9 @@ import (
 	"os"
 	"path/filepath"
 
+	"github.com/go-viper/mapstructure/v2"
 	"github.com/gocarina/gocsv"
 	"github.com/kyle-hy/common/file"
-	"github.com/mitchellh/mapstructure"
 	"github.com/spf13/viper"
 )
 
