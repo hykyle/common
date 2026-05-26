@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [1.0.5](https://github.com/kyle-hy/common/compare/v1.0.4...v1.0.5) (2026-05-26)
+
+
+### Features
+
+* 环境变量定义 ([de14b1d](https://github.com/kyle-hy/common/commit/de14b1d282653469e095e7410beaaaf3a510d0e0))
+
 ### [1.0.4](https://github.com/hykyle/common/compare/v1.0.3...v1.0.4) (2025-06-04)
 
 
