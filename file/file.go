@@ -4,7 +4,6 @@ import (
 	"crypto/md5"
 	"encoding/hex"
 	"io"
-	"io/ioutil"
 	"mime/multipart"
 	"os"
 	"path/filepath"
@@ -25,7 +24,7 @@ func DirFiles(modelPath string, recursion ...bool) ([]string, error) {
 	if !isDir {
 		files = append(files, modelPath)
 	} else {
-		list, _ := ioutil.ReadDir(modelPath)
+		list, _ := os.ReadDir(modelPath)
 		for _, f := range list {
 			name := filepath.Join(modelPath, f.Name())
 			isDir, err = IsDir(name)
@@ -73,7 +72,7 @@ func GetFileName(fp string) string {
 	return filepath.Base(fp)
 }
 
-//GetDirName 获取文件目录路径，与GetFileName刚好相反，获取最后一个斜杠前的目录路径
+// GetDirName 获取文件目录路径，与GetFileName刚好相反，获取最后一个斜杠前的目录路径
 func GetDirName(fp string) string {
 	return filepath.Dir(fp)
 }
@@ -90,7 +89,7 @@ func GetContentType(ext string) string {
 
 // GetSize 获取文件大小,单位：字节
 func GetSize(f multipart.File) (int, error) {
-	bt, err := ioutil.ReadAll(f)
+	bt, err := io.ReadAll(f)
 	return len(bt), err
 }
 
@@ -109,13 +108,8 @@ func TrimSuffix(fileName string) string {
 	return strings.TrimSuffix(fileName, GetFileExt(fileName))
 }
 
-// FilePathJoin 文件路径拼接
-func FilePathJoin(elem ...string) string {
-	return filepath.Join(elem...)
-}
-
-// FileMD5 根据文件路径获取文件内容，创建MD5
-func FileMD5(filePath string) (string, error) {
+// PathMD5 根据文件路径获取文件内容，创建MD5
+func PathMD5(filePath string) (string, error) {
 	file, err := os.Open(filePath)
 	if err != nil {
 		return "", err

@@ -4,7 +4,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/kyle-hy/zlog"
+	"github.com/hykyle/zlog"
 	"go.uber.org/zap"
 )
 

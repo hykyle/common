@@ -7,7 +7,7 @@ import (
 
 	"github.com/go-viper/mapstructure/v2"
 	"github.com/gocarina/gocsv"
-	"github.com/kyle-hy/common/file"
+	"github.com/hykyle/common/file"
 	"github.com/spf13/viper"
 )
 
@@ -22,20 +22,16 @@ var defaultConfExt = []string{".json", ".yaml", ".yml"}
 
 // FindInConfDir 在默认的配置目录检查文件
 func FindInConfDir(filename string) string {
-	for _, cfgDir := range defaultConfDir {
-		ok, err := file.IsDir(cfgDir)
-		if err == nil && ok {
-			cfgPath := filepath.Join(cfgDir, filename)
-			ok, err := file.IsDir(cfgPath)
-			if err == nil && !ok {
-				return cfgPath
-			}
+	for _, dcf := range defaultConfDir {
+		fi, err := os.Stat(dcf)
+		if err == nil && fi.IsDir() {
+			return filepath.Join(dcf, filename)
 		}
 	}
 	return ""
 }
 
-// FirstExistConfDir 在配置目录下检查所以支持的配置格式
+// FirstExistConfDir 在配置目录下检查所有支持的配置格式
 func FirstExistConfDir(filename string) string {
 	baseName := file.TrimSuffix(filename)
 	for _, ext := range defaultConfExt {

@@ -1,4 +1,4 @@
-module github.com/kyle-hy/common
+module github.com/hykyle/common
 
 go 1.24.3
 
@@ -7,7 +7,7 @@ require (
 	github.com/go-viper/mapstructure/v2 v2.2.1
 	github.com/gocarina/gocsv v0.0.0-20240520201108-78e41c74b4b1
 	github.com/google/uuid v1.6.0
-	github.com/kyle-hy/zlog v1.0.2
+	github.com/hykyle/zlog v1.0.3
 	github.com/spf13/viper v1.20.1
 	go.uber.org/zap v1.27.0
 )

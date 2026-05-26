@@ -3,7 +3,7 @@ package timer
 import (
 	"time"
 
-	"github.com/kyle-hy/zlog"
+	"github.com/hykyle/zlog"
 	"go.uber.org/zap"
 )
 
