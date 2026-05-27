@@ -23,9 +23,9 @@ var defaultConfExt = []string{".json", ".yaml", ".yml"}
 // FindInConfDir 在默认的配置目录检查文件
 func FindInConfDir(filename string) string {
 	for _, dcf := range defaultConfDir {
-		fi, err := os.Stat(dcf)
-		if err == nil && fi.IsDir() {
-			return filepath.Join(dcf, filename)
+		fpath := filepath.Join(dcf, filename)
+		if file.IsFile(fpath) {
+			return fpath
 		}
 	}
 	return ""
@@ -34,7 +34,9 @@ func FindInConfDir(filename string) string {
 // FirstExistConfDir 在配置目录下检查所有支持的配置格式
 func FirstExistConfDir(filename string) string {
 	baseName := file.TrimSuffix(filename)
-	for _, ext := range defaultConfExt {
+	fext := file.GetFileExt(filename)
+	exts := append([]string{fext}, defaultConfExt...)
+	for _, ext := range exts {
 		fp := FindInConfDir(baseName + ext)
 		if fp != "" {
 			return fp

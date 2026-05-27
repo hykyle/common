@@ -14,49 +14,54 @@ import (
 
 // DirFiles 读取目录下文件列表
 // recursion 是否递归遍历
-func DirFiles(modelPath string, recursion ...bool) ([]string, error) {
+func DirFiles(modelPath string, recursion ...bool) []string {
 	files := []string{}
-	isDir, err := IsDir(modelPath)
-	if err != nil {
-		return nil, err
+	if IsFile(modelPath) {
+		return append(files, modelPath)
 	}
 
-	if !isDir {
-		files = append(files, modelPath)
-	} else {
-		list, _ := os.ReadDir(modelPath)
-		for _, f := range list {
-			name := filepath.Join(modelPath, f.Name())
-			isDir, err = IsDir(name)
-			if err != nil {
-				continue
-			}
-
-			if !isDir {
-				files = append(files, name)
-			} else if len(recursion) > 0 && recursion[0] {
-				subFiles, _ := DirFiles(name, recursion...)
-				files = append(files, subFiles...)
-			}
+	list, _ := os.ReadDir(modelPath)
+	for _, f := range list {
+		name := filepath.Join(modelPath, f.Name())
+		if !IsDir(name) {
+			files = append(files, name)
+		} else if len(recursion) > 0 && recursion[0] {
+			subFiles := DirFiles(name, recursion...)
+			files = append(files, subFiles...)
 		}
 	}
 
-	return files, nil
+	return files
+}
+
+// IsFile 判断文件是否存在
+func IsFile(path string) bool {
+	info, err := os.Stat(path)
+	if err == nil {
+		return !info.IsDir() // 存在且不是目录
+	}
+	return !os.IsNotExist(err)
 }
 
 // IsDir 判断路径是否为目录
-func IsDir(path string) (bool, error) {
-	fi, e := os.Stat(path)
-	if e != nil {
-		return false, e
+func IsDir(path string) bool {
+	info, err := os.Stat(path)
+	if err == nil {
+		return info.IsDir()
 	}
+	return !os.IsNotExist(err)
+}
 
-	return fi.IsDir(), nil
+// IsPath 判断路径（文件/目录）是否存在
+func IsPath(path string) bool {
+	_, err := os.Stat(path)
+	// 没有错误 = 存在；不存在错误 = 不存在
+	return !os.IsNotExist(err)
 }
 
 // MkDir 判断路径是否为目录
 func MkDir(path string) error {
-	if ok, _ := IsDir(path); ok {
+	if ok := IsDir(path); ok {
 		return nil
 	}
 
